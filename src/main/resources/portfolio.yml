@@ -3,10 +3,10 @@ portfolio:
   name: Rita Alshoufi
   title: Back-End Developer & Rule Authoring
   location: Damascus, Syria
-  intro: I build RESTful services with Java and Spring Boot, and write the rules that decide what happens to a healthcare claim.
+  intro: I build back-end services with Java and Spring Boot, and turn business requirements into rules that software can follow.
   about:
-    - Rule authoring is a core part of my work at Santechture. I translate business requirements into clear, reliable decision rules with the Drools rules engine.
-    - On the back-end side, I design clean, maintainable architectures and integrate relational databases. I also work with AI tools such as Claude to support my coding, problem-solving, and technical writing.
+    - I work on two connected things. I write business rules, taking a requirement in plain language and turning it into something a system can check. And I build the services, APIs, and databases around those rules.
+    - I like code that is easy to read and easy to change. I also work with AI tools such as Claude to support my coding, problem-solving, and technical writing.
   links:
     email: ritaritaalshoufi@gmail.com
     linkedin: https://www.linkedin.com/in/rita-alshoufi-914587247
@@ -36,13 +36,71 @@ portfolio:
   projects:
     - name: Rule setup application
       kind: Internal tool at Santechture
-      text: Improved a Spring Boot application with two country versions. Reworked code import (CSV, XLSX, XLS) and export, and kept code lists loading when the master database is down.
+      type: Work
+      text: A Spring Boot application, in two country versions, where the team manages the codes behind its rules.
+      did:
+        - Reworked code import from CSV, XLSX, and XLS files, with a clear summary of what was added, skipped, or refused.
+        - Served four rule screens from one shared controller instead of four copies.
+        - Cut the database connection timeout from 30 to 5 seconds and added a fallback, so lists still load when the master database is down.
+      tools: [Java, Spring Boot, PostgreSQL, Hibernate]
     - name: Rule-authoring workflow
       kind: Built for my own work
-      text: Connects Jira, GitLab, Guvnor, and PostgreSQL in one workflow for writing and publishing rules.
+      type: Work
+      text: One workflow for writing and publishing rules, instead of moving between separate tools.
+      did:
+        - Connected Jira, GitLab, Guvnor, and PostgreSQL.
+      tools: [Drools, PostgreSQL, Git]
+    - name: Portfolio website
+      kind: Personal project
+      type: Personal
+      text: A Spring Boot application with a rule playground, an open API, and tests that run on every change.
+      did:
+        - Wrote a small rule engine that explains why each rule fired or not.
+        - Kept all the content in one YAML file, so the text changes without touching the code.
+        - Set up a build that tests and starts the application on every push.
+      tools: [Java, Spring Boot, JUnit, Maven, Git, GitHub, Docker]
     - name: Hotel Management System
       kind: Graduation project
+      type: Study
       text: My final project for the B.Sc. in Informatics Engineering.
+      did: []
+      tools: []
+  journey:
+    - name: Browser
+      text: You change a rule in the playground. The page sends the facts and the rules as JSON.
+      code: |
+        POST /api/rules/run
+        {"facts": {"total": "120"},
+         "rules": [{"field": "total",
+                    "operator": "GREATER_THAN",
+                    "value": "100",
+                    "then": "Free delivery"}]}
+    - name: Controller
+      text: Spring turns the JSON into Java objects and checks them. A rule without a field is refused here.
+      code: |
+        @PostMapping("/rules/run")
+        RunResult run(@Valid @RequestBody RunRequest request) {
+            return engine.run(request);
+        }
+    - name: Service
+      text: The rule engine compares every rule with the facts and keeps the reason for each answer.
+      code: |
+        List<RunResult.Outcome> outcomes = request.rules().stream()
+                .map(rule -> check(rule, request.facts()))
+                .toList();
+    - name: Rule
+      text: Each operator knows how to compare. Numbers are compared by value, so 120 and 120.0 are equal.
+      code: |
+        case EQUALS -> same;
+        case NOT_EQUALS -> !same;
+        case GREATER_THAN -> numbers && order > 0;
+        case LESS_THAN -> numbers && order < 0;
+    - name: Response
+      text: The result goes back as JSON, and the page shows which rules fired and why.
+      code: |
+        {"actions": ["Free delivery"],
+         "outcomes": [{"fired": true,
+           "reason": "total is 120, and the rule needs: is more than 100"}]}
   skills:
     - name: Rules
       items: [Drools, KIE Workbench, Decision tables, DRL, DSL]

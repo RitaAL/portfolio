@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${profile.name}">Portfolio</title>
+    <meta name="description" th:content="${profile.intro}">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&amp;family=Figtree:wght@400;500;600&amp;display=swap">
+    <link rel="stylesheet" href="/css/site.css" th:href="@{/css/site.css}">
+</head>
+<body>
+<header class="hero">
+    <nav aria-label="Main">
+        <a class="brand" href="#top" th:text="${profile.name}">Name</a>
+        <a href="#work">Work</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+    </nav>
+    <div class="opening" id="top">
+        <div class="intro">
+            <h1 th:text="${profile.title}">Title</h1>
+            <p th:text="${profile.intro}">Intro</p>
+            <p class="actions">
+                <a class="button" href="#contact">Get in touch</a>
+                <a class="quiet" th:href="${profile.links.linkedin}" rel="noopener">LinkedIn</a>
+                <a class="quiet" th:href="${profile.links.github}" rel="noopener">GitHub</a>
+            </p>
+        </div>
+
+        <form class="slip" id="claim">
+            <h2>Try a claim</h2>
+            <div class="fields">
+                <label class="wide">Service
+                    <select id="service">
+                        <option value="GENERAL_VISIT">General visit</option>
+                        <option value="MATERNITY_SCAN">Maternity scan</option>
+                        <option value="CHILD_CHECKUP">Child check-up</option>
+                        <option value="MRI_SCAN" selected>MRI scan</option>
+                    </select>
+                </label>
+                <label>Patient
+                    <select id="sex">
+                        <option value="FEMALE" selected>Female</option>
+                        <option value="MALE">Male</option>
+                    </select>
+                </label>
+                <label>Age
+                    <input id="age" type="number" min="0" max="120" value="34" required>
+                </label>
+                <label class="wide tick">
+                    <input id="approved" type="checkbox"> Prior approval on file
+                </label>
+            </div>
+            <ol id="rules">
+                <li th:each="rule : ${result.rules}" th:classappend="${rule.fired} ? 'fired' : ''">
+                    <span><b>When</b> <i th:text="${rule.when}">condition</i></span>
+                    <span><b>Then</b> <i th:text="${rule.then}">action</i></span>
+                </li>
+            </ol>
+            <p class="verdict" id="verdict" role="status" th:attr="data-decision=${result.decision}" th:text="${result.message}">Decision</p>
+            <p class="note">Sample rules written for this page, not real payer rules.</p>
+        </form>
+    </div>
+</header>
+
+<main>
+    <section class="figures" aria-label="Key figures">
+        <dl>
+            <div th:each="figure : ${profile.figures}">
+                <dt th:text="${figure.label}">label</dt>
+                <dd th:text="${figure.value}">0</dd>
+            </div>
+        </dl>
+    </section>
+
+    <section id="work">
+        <div class="head">
+            <h2 th:text="${profile.job.company}">Company</h2>
+            <p th:text="${profile.job.title}">Job title</p>
+            <p th:text="${profile.job.period}">Period</p>
+        </div>
+        <div class="areas">
+            <article th:each="area : ${profile.job.areas}">
+                <h3 th:text="${area.name}">Area</h3>
+                <ul>
+                    <li th:each="point : ${area.points}" th:text="${point}">Point</li>
+                </ul>
+            </article>
+        </div>
+        <div class="about">
+            <p th:each="paragraph : ${profile.about}" th:text="${paragraph}">About</p>
+        </div>
+    </section>
+
+    <section id="projects" class="tint">
+        <h2>Projects</h2>
+        <div class="projects">
+            <article th:each="project : ${profile.projects}">
+                <h3 th:text="${project.name}">Project</h3>
+                <p class="kind" th:text="${project.kind}">Kind</p>
+                <p th:text="${project.text}">Text</p>
+            </article>
+            <article>
+                <h3>This website</h3>
+                <p class="kind">Java 17, Spring Boot, Thymeleaf</p>
+                <p>The claim form above calls <code>POST /api/claims/check</code>, and everything on this page is also available from <code>GET /api/profile</code>.</p>
+            </article>
+        </div>
+    </section>
+
+    <section id="skills">
+        <h2>Skills</h2>
+        <dl class="skills">
+            <div th:each="group : ${profile.skills}">
+                <dt th:text="${group.name}">Group</dt>
+                <dd><span th:each="item : ${group.items}" th:text="${item}">Skill</span></dd>
+            </div>
+        </dl>
+    </section>
+
+    <section id="education" class="tint">
+        <h2>Education</h2>
+        <div class="study">
+            <article>
+                <h3 th:text="${profile.education.degree}">Degree</h3>
+                <p th:text="${profile.education.school}">School</p>
+                <p>Graduated <span th:text="${profile.education.graduated}">date</span> with a grade of <span th:text="${profile.education.grade}">0</span></p>
+            </article>
+            <article>
+                <h3>Certificates</h3>
+                <ul>
+                    <li th:each="certificate : ${profile.certificates}">
+                        <strong th:text="${certificate.name}">Name</strong>
+                        <span th:text="${certificate.issuer}">Issuer</span>
+                    </li>
+                </ul>
+            </article>
+            <article>
+                <h3>Languages</h3>
+                <ul>
+                    <li th:each="language : ${profile.languages}">
+                        <strong th:text="${language.name}">Name</strong>
+                        <span th:text="${language.level}">Level</span>
+                    </li>
+                </ul>
+            </article>
+        </div>
+    </section>
+</main>
+
+<footer id="contact">
+    <h2>Let's talk</h2>
+    <p><a class="mail" th:href="|mailto:${profile.links.email}|" th:text="${profile.links.email}">email</a></p>
+    <p class="actions">
+        <a class="quiet" th:href="${profile.links.linkedin}" rel="noopener">LinkedIn</a>
+        <a class="quiet" th:href="${profile.links.github}" rel="noopener">GitHub</a>
+        <span th:text="${profile.location}">Location</span>
+    </p>
+</footer>
+<script src="/js/claim.js" th:src="@{/js/claim.js}"></script>
+</body>
+</html>

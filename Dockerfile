@@ -5,6 +5,6 @@ COPY src src
 RUN mvn -q package
 
 FROM eclipse-temurin:17-jre
-COPY --from=build /app/target/portfolio-1.0.0.jar /app.jar
+COPY --from=build /app/target/portfolio-2.0.0.jar /app.jar
 EXPOSE 8080
 ENTRYPOINT ["java", "-jar", "/app.jar"]

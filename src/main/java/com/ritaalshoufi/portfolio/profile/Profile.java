@@ -16,6 +16,7 @@ public record Profile(
         List<Figure> figures,
         Job job,
         List<Project> projects,
+        List<Step> journey,
         List<SkillGroup> skills,
         Education education,
         List<Certificate> certificates,
@@ -33,7 +34,11 @@ public record Profile(
     public record Area(String name, List<String> points) {
     }
 
-    public record Project(String name, String kind, String text) {
+    public record Project(String name, String kind, String type, String text, List<String> did, List<String> tools) {
+    }
+
+    /** One stop of a request on its way through the application. */
+    public record Step(String name, String text, String code) {
     }
 
     public record SkillGroup(String name, List<String> items) {

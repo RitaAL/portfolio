@@ -1,0 +1,25 @@
+@page { size: A4; margin: 0 }
+* { box-sizing: border-box }
+body { margin: 0; background: #dfeed6; color: #10241a; font: 10pt/1.32 Figtree, "Segoe UI", sans-serif }
+a { color: inherit }
+.bar { display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; max-width: 210mm; margin: 0 auto; padding: 14px 18px; font-size: 16px }
+.bar button { min-height: 44px; padding: 0 18px; border: 0; border-radius: 6px; background: #0f3d29; color: #fff; font: 600 16px Figtree, sans-serif }
+.page { max-width: 210mm; min-height: 297mm; margin: 0 auto 40px; padding: 10mm 15mm 4mm; background: #fff }
+h1, h2, h3, h4, p, ul, dl, dd { margin: 0 }
+h1, h2, .title { font-family: "Familjen Grotesk", "Trebuchet MS", sans-serif }
+header { margin: -10mm -15mm 4mm; padding: 6mm 15mm 4mm; background: #0f3d29; color: #f2faec; border-bottom: 2mm solid #a6e36e; print-color-adjust: exact; -webkit-print-color-adjust: exact }
+h1 { font-size: 27pt; line-height: 1 }
+.title { margin-top: 1.5mm; font-size: 14pt }
+.contact { display: flex; flex-wrap: wrap; gap: 0 6mm; margin-top: 2mm }
+h2 { margin: 2.6mm 0 .8mm; padding-bottom: .6mm; border-bottom: .4mm solid #0f3d29; font-size: 13.5pt }
+h3 { font-size: 11pt } h4 { margin-top: 1mm; font-size: 10pt; color: #2c6a49 }
+.row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 6mm; margin-top: 1.6mm; break-after: avoid }
+.row p { color: #466053 }
+ul { padding-left: 4.5mm } li { break-inside: avoid } ul:empty { display: none }
+.text:has(+ ul li) { display: none } /* the bullets say it already */
+dl div { display: grid; grid-template-columns: 36mm 1fr } dt { font-weight: 600 }
+dd span:not(:last-child)::after { content: ", " }
+h2 { break-after: avoid }
+.two { display: grid; grid-template-columns: 2.6fr 1fr; gap: 0 8mm }
+@media print { .bar { display: none } body { background: #fff } .page { margin: 0; min-height: 0; max-width: none } }
+@media screen and (max-width: 640px) { body { font-size: 16px } .page { padding: 24px 18px } header { margin: -24px -18px 18px; padding: 24px 18px } .two, dl div { grid-template-columns: 1fr } }

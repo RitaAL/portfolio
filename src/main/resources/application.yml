@@ -1,0 +1,9 @@
+spring:
+  application:
+    name: rita-portfolio
+  config:
+    import: classpath:portfolio.yml
+server:
+  port: ${PORT:8080}
+  compression:
+    enabled: true

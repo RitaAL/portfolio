@@ -1,0 +1,71 @@
+# All the text on the site. Edit here and restart; no HTML or Java changes needed.
+portfolio:
+  name: Rita Alshoufi
+  title: Back-End Developer & Rule Authoring
+  location: Damascus, Syria
+  intro: I build RESTful services with Java and Spring Boot, and write the rules that decide what happens to a healthcare claim.
+  about:
+    - Rule authoring is a core part of my work at Santechture. I translate business requirements into clear, reliable decision rules with the Drools rules engine.
+    - On the back-end side, I design clean, maintainable architectures and integrate relational databases. I also work with AI tools such as Claude to support my coding, problem-solving, and technical writing.
+  links:
+    email: ritaritaalshoufi@gmail.com
+    linkedin: https://www.linkedin.com/in/rita-alshoufi-914587247
+    github: https://github.com/RitaAL
+  figures:
+    - { value: "68", label: test cases passed across 13 screens before release }
+    - { value: "30 → 5 s", label: database connection timeout }
+    - { value: "4 in 1", label: rule screens served by one shared controller }
+    - { value: "98%", label: graduation grade in Informatics Engineering }
+  job:
+    company: Santechture
+    title: Back-End Developer & Rule Authoring
+    period: 2025 – Present
+    areas:
+      - name: Rule authoring
+        points:
+          - Author and maintain healthcare claims validation rules, translating business requirements into Drools decision tables, DRL, and DSL.
+          - Reduced hardcoded logic by managing business rules in KIE Workbench.
+          - Wrote the team's template for documenting rule tickets.
+      - name: Back-end development
+        points:
+          - Develop RESTful APIs with Spring Boot, Spring MVC, and Spring Data JPA for core business workflows.
+          - Design and optimize MySQL and PostgreSQL schemas and queries.
+          - Define API contracts and resolve defects with front-end and QA teams.
+          - Follow SOLID principles and design patterns, with unit tests in JUnit and Mockito.
+          - Take part in code reviews, daily stand-ups, sprint planning, and retrospectives.
+  projects:
+    - name: Rule setup application
+      kind: Internal tool at Santechture
+      text: Improved a Spring Boot application with two country versions. Reworked code import (CSV, XLSX, XLS) and export, and kept code lists loading when the master database is down.
+    - name: Rule-authoring workflow
+      kind: Built for my own work
+      text: Connects Jira, GitLab, Guvnor, and PostgreSQL in one workflow for writing and publishing rules.
+    - name: Hotel Management System
+      kind: Graduation project
+      text: My final project for the B.Sc. in Informatics Engineering.
+  skills:
+    - name: Rules
+      items: [Drools, KIE Workbench, Decision tables, DRL, DSL]
+    - name: Java and Spring
+      items: [Java, Spring Boot, Spring MVC, Spring Data JPA, Spring Security, Hibernate]
+    - name: Data
+      items: [SQL, PostgreSQL, MySQL]
+    - name: Testing
+      items: [JUnit, Mockito, Postman, SoapUI]
+    - name: Tools and practice
+      items: [Git, GitHub, Maven, IntelliJ IDEA, Design patterns, Scrum]
+    - name: Basics
+      items: [Docker, Spring Cloud, Microservices, Bootstrap]
+  education:
+    degree: B.Sc. in Informatics Engineering
+    school: Al-Rasheed International Private University for Science and Technology
+    graduated: November 2024
+    grade: 98%
+    project: Hotel Management System
+  certificates:
+    - { name: Java Programming and Software Engineering Fundamentals, issuer: Udemy }
+    - { name: Spring Boot Development Course, issuer: Al-Hadara International Center }
+    - { name: Laravel Development Course, issuer: Al-Hadara International Center }
+  languages:
+    - { name: Arabic, level: Native }
+    - { name: English, level: Excellent }

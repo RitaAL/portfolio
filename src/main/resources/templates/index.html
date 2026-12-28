@@ -20,6 +20,7 @@
     </nav>
     <div class="opening" id="top">
         <div class="intro">
+            <img class="photo" src="/img/rita.jpg" th:src="@{/img/rita.jpg}" width="140" height="140" th:alt="${profile.name}">
             <h1 th:text="${profile.title}">Title</h1>
             <p th:text="${profile.intro}">Intro</p>
             <p class="actions">

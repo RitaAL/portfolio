@@ -9,60 +9,37 @@
     <link rel="stylesheet" href="/css/site.css" th:href="@{/css/site.css}">
 </head>
 <body>
-<header class="hero">
+<header class="hero" id="top">
     <nav aria-label="Main">
         <a class="brand" href="#top" th:text="${profile.name}">Name</a>
         <a href="#work">Work</a>
+        <a href="#playground">Playground</a>
         <a href="#projects">Projects</a>
         <a href="#skills">Skills</a>
-        <a href="#education">Education</a>
         <a href="#contact">Contact</a>
+        <button type="button" class="ghost" id="open-menu">Quick menu <kbd>Ctrl K</kbd></button>
+        <button type="button" class="ghost" id="theme">Dark theme</button>
     </nav>
-    <div class="opening" id="top">
+    <div class="opening">
         <div class="intro">
-            <img class="photo" src="/img/rita.jpg" th:src="@{/img/rita.jpg}" width="140" height="140" th:alt="${profile.name}">
+            <img class="photo" src="/img/rita.jpg" th:src="@{/img/rita.jpg}" width="112" height="112" th:alt="${profile.name}">
             <h1 th:text="${profile.title}">Title</h1>
             <p th:text="${profile.intro}">Intro</p>
             <p class="actions">
-                <a class="button" href="#contact">Get in touch</a>
-                <a class="quiet" th:href="${profile.links.linkedin}" rel="noopener">LinkedIn</a>
-                <a class="quiet" th:href="${profile.links.github}" rel="noopener">GitHub</a>
+                <a class="button" href="#playground">Try the playground</a>
+                <a class="quiet" href="/cv" th:href="@{/cv}">Open my CV</a>
             </p>
         </div>
-
-        <form class="slip" id="claim">
-            <h2>Try a claim</h2>
-            <div class="fields">
-                <label class="wide">Service
-                    <select id="service">
-                        <option value="GENERAL_VISIT">General visit</option>
-                        <option value="MATERNITY_SCAN">Maternity scan</option>
-                        <option value="CHILD_CHECKUP">Child check-up</option>
-                        <option value="MRI_SCAN" selected>MRI scan</option>
-                    </select>
-                </label>
-                <label>Patient
-                    <select id="sex">
-                        <option value="FEMALE" selected>Female</option>
-                        <option value="MALE">Male</option>
-                    </select>
-                </label>
-                <label>Age
-                    <input id="age" type="number" min="0" max="120" value="34" required>
-                </label>
-                <label class="wide tick">
-                    <input id="approved" type="checkbox"> Prior approval on file
-                </label>
+        <div class="machine">
+            <canvas id="machine" role="img" aria-label="Shapes move along a line. Each rule that is switched on pulls its matching shapes down into its own box."></canvas>
+            <div class="gates" role="group" aria-label="Rules">
+                <button type="button" aria-pressed="true">Circles</button>
+                <button type="button" aria-pressed="true">Orange</button>
+                <button type="button" aria-pressed="true">Large</button>
             </div>
-            <ol id="rules">
-                <li th:each="rule : ${result.rules}" th:classappend="${rule.fired} ? 'fired' : ''">
-                    <span><b>When</b> <i th:text="${rule.when}">condition</i></span>
-                    <span><b>Then</b> <i th:text="${rule.then}">action</i></span>
-                </li>
-            </ol>
-            <p class="verdict" id="verdict" role="status" th:attr="data-decision=${result.decision}" th:text="${result.message}">Decision</p>
-            <p class="note">Sample rules written for this page, not real payer rules.</p>
-        </form>
+            <div class="bins" aria-hidden="true"><b>0</b><b>0</b><b>0</b><b>0</b></div>
+            <p class="hint">Three rules sort the shapes, first match wins. Switch one off and see where they go. <button type="button" id="more">Add ten shapes</button></p>
+        </div>
     </div>
 </header>
 
@@ -77,6 +54,9 @@
     </section>
 
     <section id="work">
+        <div class="about">
+            <p th:each="paragraph : ${profile.about}" th:text="${paragraph}">About</p>
+        </div>
         <div class="head">
             <h2 th:text="${profile.job.company}">Company</h2>
             <p th:text="${profile.job.title}">Job title</p>
@@ -90,35 +70,109 @@
                 </ul>
             </article>
         </div>
-        <div class="about">
-            <p th:each="paragraph : ${profile.about}" th:text="${paragraph}">About</p>
-        </div>
     </section>
 
-    <section id="projects" class="tint">
-        <h2>Projects</h2>
-        <div class="projects">
-            <article th:each="project : ${profile.projects}">
-                <h3 th:text="${project.name}">Project</h3>
-                <p class="kind" th:text="${project.kind}">Kind</p>
-                <p th:text="${project.text}">Text</p>
-            </article>
-            <article>
-                <h3>This website</h3>
-                <p class="kind">Java 17, Spring Boot, Thymeleaf</p>
-                <p>The claim form above calls <code>POST /api/claims/check</code>, and everything on this page is also available from <code>GET /api/profile</code>.</p>
-            </article>
-        </div>
-    </section>
-
-    <section id="skills">
-        <h2>Skills</h2>
-        <dl class="skills">
-            <div th:each="group : ${profile.skills}">
-                <dt th:text="${group.name}">Group</dt>
-                <dd><span th:each="item : ${group.items}" th:text="${item}">Skill</span></dd>
+    <section id="playground" class="tint">
+        <h2>Rule playground</h2>
+        <p class="lead">Pick a sample, change anything, and the answer updates. A small rule engine written in Java checks every rule and explains its decision.</p>
+        <div class="samples" id="samples" role="group" aria-label="Samples"></div>
+        <div class="lab">
+            <div class="panel">
+                <h3>Facts</h3>
+                <div class="facts" id="facts"></div>
+                <h3>Rules</h3>
+                <ol class="rules" id="rules"></ol>
+                <p class="actions">
+                    <button type="button" class="button" id="add-rule">Add a rule</button>
+                    <button type="button" class="quiet" id="reset-rules">Start again</button>
+                </p>
             </div>
-        </dl>
+            <div class="panel answer">
+                <h3>What happens</h3>
+                <ul class="outcome" id="outcome" aria-live="polite"></ul>
+                <div class="code-head"><h3>The same rules in Drools</h3><button type="button" class="quiet" data-copy="drl">Copy</button></div>
+                <pre id="drl" tabindex="0"></pre>
+            </div>
+        </div>
+    </section>
+
+    <section id="journey" class="deep">
+        <h2>Follow one request</h2>
+        <p class="lead">This is what happens inside the application each time you change a rule above.</p>
+        <div class="stops" role="tablist" aria-label="Steps of a request">
+            <button type="button" role="tab" th:each="step, i : ${profile.journey}" th:id="'stop-' + ${i.index}" th:text="${step.name}" aria-controls="stop-panel">Step</button>
+        </div>
+        <div id="stop-panel" role="tabpanel" tabindex="0">
+            <div class="stop" th:each="step : ${profile.journey}">
+                <p th:text="${step.text}">Text</p>
+                <pre th:text="${step.code}">code</pre>
+            </div>
+        </div>
+        <p class="actions">
+            <button type="button" class="button" id="play">Play the journey</button>
+        </p>
+    </section>
+
+    <section id="projects">
+        <h2>Projects</h2>
+        <div class="samples" id="project-types" role="group" aria-label="Show projects">
+            <button type="button" aria-pressed="true" data-type="">All</button>
+            <button type="button" aria-pressed="false" data-type="Work">Work</button>
+            <button type="button" aria-pressed="false" data-type="Personal">Personal</button>
+            <button type="button" aria-pressed="false" data-type="Study">Study</button>
+        </div>
+        <div class="projects">
+            <article th:each="project : ${profile.projects}" th:attr="data-type=${project.type}">
+                <p class="kind" th:text="${project.kind}">Kind</p>
+                <h3 th:text="${project.name}">Project</h3>
+                <p th:text="${project.text}">Text</p>
+                <ul>
+                    <li th:each="line : ${project.did}" th:text="${line}">What I did</li>
+                </ul>
+                <p class="tools"><button type="button" th:each="tool : ${project.tools}" th:text="${tool}" th:attr="data-skill=${tool}">Tool</button></p>
+            </article>
+        </div>
+    </section>
+
+    <section id="skills" class="tint">
+        <h2>Skills</h2>
+        <div class="finder">
+            <div>
+                <label for="skill-search">Search my skills</label>
+                <input id="skill-search" type="search" placeholder="Java, testing, data" autocomplete="off">
+                <div id="skill-list">
+                    <div class="group" th:each="group : ${profile.skills}">
+                        <h3 th:text="${group.name}">Group</h3>
+                        <p><button type="button" th:each="item : ${group.items}" th:text="${item}" th:attr="data-skill=${item}" aria-pressed="false">Skill</button></p>
+                    </div>
+                </div>
+                <p id="no-skill" hidden>No skill matches that. Try a shorter word.</p>
+            </div>
+            <aside aria-live="polite">
+                <h3 id="skill-name">Pick a skill</h3>
+                <p id="skill-group">You will see where I used it.</p>
+                <ul id="skill-places"></ul>
+            </aside>
+            <div hidden id="skill-data">
+                <div th:each="skill : ${skills}" th:attr="data-name=${skill.name},data-group=${skill.group}">
+                    <i th:each="place : ${skill.usedIn}" th:text="${place}">place</i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="api">
+        <h2>Talk to the API</h2>
+        <p class="lead">Everything on this page is also available as data. Choose a call and send it.</p>
+        <div class="explorer">
+            <div class="calls" id="calls" role="group" aria-label="API calls"></div>
+            <div class="call">
+                <div class="line"><b id="method">GET</b><input id="path" aria-label="Address" spellcheck="false" autocomplete="off"><button type="button" class="button" id="send">Send</button></div>
+                <textarea id="body" aria-label="JSON to send" spellcheck="false" rows="8"></textarea>
+                <p id="status" role="status"></p>
+                <pre id="response" tabindex="0"></pre>
+            </div>
+        </div>
     </section>
 
     <section id="education" class="tint">
@@ -132,19 +186,13 @@
             <article>
                 <h3>Certificates</h3>
                 <ul>
-                    <li th:each="certificate : ${profile.certificates}">
-                        <strong th:text="${certificate.name}">Name</strong>
-                        <span th:text="${certificate.issuer}">Issuer</span>
-                    </li>
+                    <li th:each="certificate : ${profile.certificates}"><strong th:text="${certificate.name}">Name</strong> <span th:text="${certificate.issuer}">Issuer</span></li>
                 </ul>
             </article>
             <article>
                 <h3>Languages</h3>
                 <ul>
-                    <li th:each="language : ${profile.languages}">
-                        <strong th:text="${language.name}">Name</strong>
-                        <span th:text="${language.level}">Level</span>
-                    </li>
+                    <li th:each="language : ${profile.languages}"><strong th:text="${language.name}">Name</strong> <span th:text="${language.level}">Level</span></li>
                 </ul>
             </article>
         </div>
@@ -152,14 +200,36 @@
 </main>
 
 <footer id="contact">
-    <h2>Let's talk</h2>
-    <p><a class="mail" th:href="|mailto:${profile.links.email}|" th:text="${profile.links.email}">email</a></p>
-    <p class="actions">
-        <a class="quiet" th:href="${profile.links.linkedin}" rel="noopener">LinkedIn</a>
-        <a class="quiet" th:href="${profile.links.github}" rel="noopener">GitHub</a>
-        <span th:text="${profile.location}">Location</span>
-    </p>
+    <div>
+        <h2>Let's talk</h2>
+        <p><a class="mail" id="mail" th:href="|mailto:${profile.links.email}|" th:text="${profile.links.email}">email</a></p>
+        <p class="actions">
+            <button type="button" class="quiet" data-copy="mail">Copy the address</button>
+            <a class="quiet" id="linkedin" th:href="${profile.links.linkedin}" rel="noopener">LinkedIn</a>
+            <a class="quiet" id="github" th:href="${profile.links.github}" rel="noopener">GitHub</a>
+        </p>
+        <p th:text="${profile.location}">Location</p>
+    </div>
+    <form id="message">
+        <label for="from">Your name</label>
+        <input id="from" autocomplete="name" maxlength="80" required>
+        <label for="text">Your message</label>
+        <textarea id="text" rows="4" maxlength="1200" required></textarea>
+        <button class="button">Write the email</button>
+        <p id="message-note" role="status">This opens your own email app with the message filled in.</p>
+    </form>
 </footer>
-<script src="/js/claim.js" th:src="@{/js/claim.js}"></script>
+
+<dialog id="menu" aria-label="Quick menu">
+    <label for="menu-search">Go to or do</label>
+    <input id="menu-search" type="search" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="menu-list">
+    <ul id="menu-list" role="listbox"></ul>
+</dialog>
+<p id="toast" role="status"></p>
+
+<script src="/js/machine.js" th:src="@{/js/machine.js}"></script>
+<script src="/js/api.js" th:src="@{/js/api.js}"></script>
+<script src="/js/playground.js" th:src="@{/js/playground.js}"></script>
+<script src="/js/site.js" th:src="@{/js/site.js}"></script>
 </body>
 </html>

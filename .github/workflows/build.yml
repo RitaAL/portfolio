@@ -11,8 +11,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: 17
@@ -21,12 +21,13 @@ jobs:
         run: mvn -B verify
       - name: Run the app and check the page
         run: |
-          java -jar target/portfolio-1.0.0.jar > app.log 2>&1 &
+          java -jar target/portfolio-2.0.0.jar > app.log 2>&1 &
           for i in $(seq 30); do curl -sf localhost:8080/api/profile > /dev/null && break; sleep 1; done
           curl -sf localhost:8080/ | grep "Rita Alshoufi"
+          curl -sf localhost:8080/cv | grep "Informatics Engineering"
           curl -sf -H "Content-Type: application/json" \
-            -d '{"service":"MRI_SCAN","sex":"FEMALE","age":34,"approved":false}' \
-            localhost:8080/api/claims/check | grep REVIEW
+            -d '{"facts":{"total":120},"rules":[{"field":"total","operator":"GREATER_THAN","value":"100","then":"Free delivery"}]}' \
+            localhost:8080/api/rules/run | grep "Free delivery"
       - name: Show the app log
         if: failure()
         run: cat app.log || true

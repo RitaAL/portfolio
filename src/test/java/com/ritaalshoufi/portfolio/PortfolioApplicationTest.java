@@ -22,26 +22,39 @@ class PortfolioApplicationTest {
     private MockMvc mvc;
 
     @Test
-    void homePageShowsTheProfile() throws Exception {
-        mvc.perform(get("/"))
-                .andExpect(status().isOk())
-                .andExpect(content().string(containsString("Rita Alshoufi")));
+    void pagesShowTheProfile() throws Exception {
+        for (String path : new String[] {"/", "/cv"}) {
+            mvc.perform(get(path))
+                    .andExpect(status().isOk())
+                    .andExpect(content().string(containsString("Rita Alshoufi")));
+        }
     }
 
     @Test
-    void profileIsAlsoServedAsJson() throws Exception {
-        mvc.perform(get("/api/profile"))
+    void skillsKnowWhereTheyAreUsed() throws Exception {
+        mvc.perform(get("/api/skills").param("q", "drools"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.name").value("Rita Alshoufi"));
+                .andExpect(jsonPath("$[0].name").value("Drools"))
+                .andExpect(jsonPath("$[0].usedIn[0]").value("Rule authoring at Santechture"));
     }
 
     @Test
-    void rejectsAnImpossibleAge() throws Exception {
-        mvc.perform(post("/api/claims/check")
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content("""
-                                {"service":"MRI_SCAN","sex":"FEMALE","age":500,"approved":false}
-                                """))
-                .andExpect(status().isBadRequest());
+    void runsRulesSentByAVisitor() throws Exception {
+        run("total", "120").andExpect(status().isOk())
+                .andExpect(jsonPath("$.actions[0]").value("Free delivery"));
+    }
+
+    @Test
+    void refusesARuleWithoutAField() throws Exception {
+        run("", "120").andExpect(status().isBadRequest());
+    }
+
+    private org.springframework.test.web.servlet.ResultActions run(String field, String total) throws Exception {
+        return mvc.perform(post("/api/rules/run")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("""
+                        {"facts":{"total":"%s"},
+                         "rules":[{"field":"%s","operator":"GREATER_THAN","value":"100","then":"Free delivery"}]}
+                        """.formatted(total, field)));
     }
 }

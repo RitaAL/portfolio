@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="|${profile.name} CV|">CV</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&amp;family=Figtree:wght@400;500;600&amp;display=swap">
+    <link rel="stylesheet" href="/css/cv.css" th:href="@{/css/cv.css}">
+</head>
+<body>
+<p class="bar"><a href="/" th:href="@{/}">Back to the portfolio</a> <button type="button" id="print" onclick="print()">Print or save as PDF</button></p>
+<article class="page">
+    <header>
+        <h1 th:text="${profile.name}">Name</h1>
+        <p class="title" th:text="${profile.title}">Title</p>
+        <p class="contact"><span th:text="${profile.location}">City</span> <a th:href="|mailto:${profile.links.email}|" th:text="${profile.links.email}">email</a> <a th:href="${profile.links.linkedin}">LinkedIn</a> <a th:href="${profile.links.github}">GitHub</a></p>
+    </header>
+    <p class="summary"><span th:text="${profile.intro}">Intro</span> <span>Informatics Engineering graduate who likes code that is easy to read and easy to change.</span></p>
+    <h2>Experience</h2>
+    <div class="row"><h3><span th:text="${profile.job.title}">Title</span>, <span th:text="${profile.job.company}">Company</span></h3><p th:text="${profile.job.period}">Period</p></div>
+    <div class="list">
+        <div th:each="area : ${profile.job.areas}">
+            <h4 th:text="${area.name}">Area</h4>
+            <ul><li th:each="point : ${area.points}" th:text="${point}">Point</li></ul>
+        </div>
+    </div>
+    <h2>Projects</h2>
+    <div class="list">
+        <div th:each="project : ${profile.projects}">
+            <div class="row"><h3 th:text="${project.name}">Project</h3><p th:text="${project.kind}">Kind</p></div>
+            <p class="text" th:text="${project.text}">Text</p>
+            <ul><li th:each="line : ${project.did}" th:text="${line}">Line</li></ul>
+        </div>
+    </div>
+    <h2>Skills</h2>
+    <dl><div th:each="group : ${profile.skills}"><dt th:text="${group.name}">Group</dt><dd><span th:each="item : ${group.items}" th:text="${item}">Skill</span></dd></div></dl>
+    <h2>Education</h2>
+    <div class="row"><h3 th:text="${profile.education.degree}">Degree</h3><p th:text="${profile.education.graduated}">Date</p></div>
+    <p><span th:text="${profile.education.school}">School</span>. Grade: <span th:text="${profile.education.grade}">0</span></p>
+    <div class="two">
+        <div><h2>Certificates</h2><ul><li th:each="c : ${profile.certificates}"><span th:text="${c.name}">Name</span>, <span th:text="${c.issuer}">Issuer</span></li></ul></div>
+        <div><h2>Languages</h2><ul><li th:each="l : ${profile.languages}"><span th:text="${l.name}">Name</span>, <span th:text="${l.level}">Level</span></li></ul></div>
+    </div>
+</article>
+</body>
+</html>
